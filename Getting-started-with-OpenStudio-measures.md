@@ -21,6 +21,24 @@ C:\openstudio-2.1.0\
 To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
 ****Extensions > OpenStudio User Scripts > Add or Alter Model Elements
 
+Copy the existing user script 'Add New Thermal Zone for Spaces with no Thermal Zone'
+save your copy as 
+Add_Zone_Multipliers.rb
+
+Edit the Class name from 
+X to Y
+
+Edit that same name in the last line in the ruby script
+X to Y
+
+Now lets tidy up the script, deleting bits you don't need. 
+The action happens inside the run function which starts on line ?.
+From that line down to the 'end' delete all the stuff. 
+
+The script should now look like this
+ insert code block
+
+ 
 
 
 
