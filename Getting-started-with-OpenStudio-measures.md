@@ -73,6 +73,9 @@ once you have access to the model in the console, you can explore the data, and 
  e.g, 
  model.methods.grep(/multipliers/i)
 
+The Add_Zone_Multipliers.rb user script is included in my-openstudio-measures repo. 
+
+Enjoy. 
  
 
 
