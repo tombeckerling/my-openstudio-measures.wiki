@@ -1,7 +1,7 @@
 Writing user scripts and measures for OpenStudio allows the user to extend and customise the OpenStudio software tools. 
 This is a short, simple introduction to getting started with the OpenStudio software development kit. 
 
-## Sketchup user script - add zone multipliers
+## A simple Sketchup user script - add zone multipliers
 A sensible strategy for writing a new user script includes
 1. Find a similar, existing, script
 2. Edit
@@ -48,6 +48,30 @@ The script should now look like this
 Our script needs 
 1. A method for allowing the user to set the number of multipliers 
 2. A method to apply the desired number of zone multipliers to the intended thermal zones
+
+We can borrow some code from another user script to add an input argument. 
+Open up the user script called Add_Overhangs_By_Projection_Factor.rb
+and copy the block of text that relates to user_arguments. 
+This includes the following lines of code
+
+ insert code block
+
+Now we need to add a loop over the selected spaces, to get the associated thermal zones, and assign the zone multipliers. 
+This code will do the job
+
+ insert code block
+
+You can do a quick experiment to see what effect this code will have in the Ruby console. 
+You'll need to load up an OpenStudio model, then fire up the Ruby console and enter this command
+ 
+ insert code block
+ model = Sketchup.active_model.model_interface.openstudio_model
+ 
+once you have access to the model in the console, you can explore the data, and methods, this snippet of code will allow you to explore; enter the thing you are looking for between the backslashes
+ 
+ model.methods.grep(/my search text/i)
+ e.g, 
+ model.methods.grep(/multipliers/i)
 
  
 
