@@ -18,4 +18,9 @@ C:\openstudio-2.1.0\
        \user_scripts
          \Alter or Add Model Elements
 
-To make a scripts 'do something' in Sketchup, access it from the menu
+To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
+****Extensions > OpenStudio User Scripts > Add or Alter Model Elements
+
+
+
+
