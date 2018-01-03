@@ -4,38 +4,39 @@ This is a short, simple introduction to getting started with the OpenStudio soft
 ## A simple Sketchup user script - add zone multipliers
 A sensible strategy for writing a new user script includes
 1. Find a similar, existing, script
-2. Edit
-3. Test
-4. Enjoy
+2. Edit it to do your desired tasks
+3. Test it in the Sketchup environment
+4. Enjoy !
 
 ## Development environment
 
 The aim of this short tutorial is to illustrate the basics of writing your own user scripts. Starting this process in the Sketchup environment is a good idea, because it is a gentle introduction, and it gives visual feedback.
 
 The user scripts for the OpenStudio Sketchup plugin live in the OpenStudio installation folder, such as
-C:\openstudio-2.1.0\
-  SketchUpPlugin
-   \openstudio
-     \sketchup_plugin
-       \user_scripts
-         \Alter or Add Model Elements
+
+insert image of windows file location
 
 To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
-****Extensions > OpenStudio User Scripts > Add or Alter Model Elements
 
-You can write your own measures using a text editor and debug them using the Ruby console in Sketchup. This is a simple, distraction free approach. 
+insert image of menu
+
+You can write your own measures using a text editor and debug them using the Ruby console in Sketchup. This is a simple, minimal distraction approach. 
 
  ![Sketchup Ruby Console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/ruby-console.png)
 
-Copy the existing user script 'Add New Thermal Zone for Spaces with no Thermal Zone'
-save your copy as 
-Add_Zone_Multipliers.rb
+## Add Zone Multipliers Sketchup User Script
+The following sections describes the basic steps to create a new user script, by way of starting from an existing similar script. 
 
-Edit the Class name from 
-X to Y
+### Step one
+Copy the existing user script Add_New_Thermal_Zone_For_Spaces_With_No_Thermal_Zone.rb and save it with the filename Add_Zone_Multipliers.rb
+### Step two
+Because you have copied an existing script, you need to change the Class name 
+from `class AssignUniqueZonesToUntaggedSpaces < OpenStudio::Ruleset::ModelUserScript` to `class AddZoneMultipliers< OpenStudio::Ruleset::ModelUserScript` (line 30) 
+and again on line 70, change 
+from `AssignUniqueZonesToUntaggedSpaces.new.registerWithApplication` to `AddZoneMultipliers.new.registerWithApplication`
 
-Edit that same name in the last line in the ruby script
-X to Y
+Open Add_Zone_Multipliers.rb in a text editor (Notepad will do fine, Notepad++ will be better).
+this will change the Class name and also the instantiation of this class that happens on the last line of the script. 
 
 Now lets tidy up the script, deleting bits you don't need. 
 The action happens inside the run function which starts on line ?.
