@@ -17,7 +17,7 @@ The user scripts for the OpenStudio Sketchup plugin live in the OpenStudio insta
 
 To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
 
-![image of menu](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/sketchup-scripts-menu.png)
+![image of menu](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/sketchup-script-menu.png)
 
 You can write your own measures using a text editor and debug them using the Ruby console in Sketchup. This is a simple, minimal distraction approach. 
 
