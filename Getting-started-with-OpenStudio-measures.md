@@ -3,13 +3,12 @@ This is a short, simple introduction to getting started with the OpenStudio soft
 
 ## A simple Sketchup user script - add zone multipliers
 A sensible strategy for writing a new user script includes
-1. Find a similar, existing, script
-2. Edit it to do your desired tasks
-3. Test it in the Sketchup environment
-4. Enjoy !
+* Find a similar, existing, script
+* Edit it to do your desired tasks
+* Test it in the Sketchup environment
+* Enjoy !
 
 ## Development environment
-
 The aim of this short tutorial is to illustrate the basics of writing your own user scripts. Starting this process in the Sketchup environment is a good idea, because it is a gentle introduction, and it gives visual feedback.
 
 The user scripts for the OpenStudio Sketchup plugin live in the OpenStudio installation folder, such as
@@ -24,25 +23,27 @@ You can write your own measures using a text editor and debug them using the Rub
 
  ![Sketchup Ruby Console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/ruby-console.png)
 
-## Add Zone Multipliers Sketchup User Script
+## How to write your own simple user script
 The following sections describes the basic steps to create a new user script, by way of starting from an existing similar script. 
 
 ### Step one
-Copy the existing user script Add_New_Thermal_Zone_For_Spaces_With_No_Thermal_Zone.rb and save it with the filename Add_Zone_Multipliers.rb
+Copy the existing user script `Add_New_Thermal_Zone_For_Spaces_With_No_Thermal_Zone.rb` and save it with the filename `Add_Zone_Multipliers.rb`
+
 ### Step two
-Because you have copied an existing script, you need to change the Class name. Open Add_Zone_Multipliers.rb in a text editor (Notepad will do fine, Notepad++ will be better) and make these changes to the class name;
+Because you have copied an existing script, you need to change the Class name. 
+Open Add_Zone_Multipliers.rb in a text editor (Notepad will do fine, Notepad++ will be better) and make these changes to the class name;
 **from** `class AssignUniqueZonesToUntaggedSpaces < OpenStudio::Ruleset::ModelUserScript` 
 
 **to** `class AddZoneMultipliers< OpenStudio::Ruleset::ModelUserScript` (line 30) 
 
-and again on line 70, change
+and again on the last line of the script, change
  
 **from** `AssignUniqueZonesToUntaggedSpaces.new.registerWithApplication`
  
 **to** `AddZoneMultipliers.new.registerWithApplication`
 
 ### Step 3
-Delete the bits you don't need;
+Delete the bits you don't need.
 The action happens inside the run function which starts on (or about) line 46. Delete the guts of it. 
 The run function should now be bare bones with just the following lines of code
 
@@ -53,9 +54,9 @@ The run function should now be bare bones with just the following lines of code
 ### Step 4
 Add user arguments.  
 Our script needs a method for the user to pass arguments to the script. In this case we need an integer value from the user which will be applied to the selected Zone objects Multiplier parameter.
-For an example of the code we will use, there are two resources to check
+For an example of the code we need, there are two resources to check
 1. [Openstudio Measure Writing Guide](https://nrel.github.io/OpenStudio-user-documentation/reference/measure_writing_guide/)
-2. Other user scripts
+2. Other user scripts (e.g Add_Overhangs_By_Projection_Factor.rb)
 
 In this case, we can borrow some code from another user script, and adapt it following the guidance of the offical [Openstudio Measure Writing Guide](https://nrel.github.io/OpenStudio-user-documentation/reference/measure_writing_guide/) Open up the user script called Add_Overhangs_By_Projection_Factor.rb and identify the code that relates to creating a user argument and also to grabbing this user argument inside the run function. 
 Your user script functions `arguments` and `run` should now look like so
@@ -75,13 +76,16 @@ Your user script functions `arguments` and `run` should now look like so
     end
 
 You can test that the user arguments are working in the Sketchup environment. 
-You'll need to restart Sketchup after creating a new user script. Therafter, you can reload changes. 
+Restart Sketchup after creating a new user script. Therafter, you can reload changes via the Extensions menu.
+
+insert image of Load User Scripts
+
 Restart sketchup and run the user script Add Zone Multipliers
 you should see a prompt like the example shown below. 
 
 insert image of the user argument panel
 
-###Step 4
+### Step 5
 Apply zone multiplier to selected spaces.
 Now we need to add the code that will apply the zone multiplier to the selected spaces. The existing user script `Export Selected Spaces to New File` includes ruby code that shows how to loop over selected spaces.
 Add the following code to your user script, so that the run function looks like so
@@ -115,7 +119,7 @@ Add the following code to your user script, so that the run function looks like 
 
 ### Step 5
 Testing. 
-You can do use the ruby console to do quick experiments, testing the key parts of your code. To use the Sketchup ruby console, you'll need to load up an OpenStudio model, then fire up the Ruby console and then access the OpenStudio model via this snippet
+You can use the ruby console to do quick experiments, testing the key parts of your code. To use the Sketchup ruby console, you'll need to load up an OpenStudio model, then fire up the Ruby console and then access the OpenStudio model via this snippet
 
     model = Sketchup.active_model.model_interface.openstudio_model
  
@@ -124,6 +128,8 @@ For example, this snippet of code will allow you to explore the methods that the
  
     model.methods.grep(/'my search text'/i)
     model.methods.grep(/multipliers/i)
+
+ insert image of ruby console explore model
 
 ### Step 6. 
 Enjoy !
