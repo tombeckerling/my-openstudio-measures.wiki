@@ -25,7 +25,7 @@ To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
 
 You can write your own measures using a text editor and debug them using the Ruby console in Sketchup. This is a simple, distraction free approach. 
 
- image of the Ruby Console and how to fire it up
+ ![Sketchup Ruby Console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/ruby-console.png)
 
 Copy the existing user script 'Add New Thermal Zone for Spaces with no Thermal Zone'
 save your copy as 
