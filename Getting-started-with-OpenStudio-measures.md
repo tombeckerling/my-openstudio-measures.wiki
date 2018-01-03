@@ -13,15 +13,15 @@ The aim of this short tutorial is to illustrate the basics of writing your own u
 
 The user scripts for the OpenStudio Sketchup plugin live in the OpenStudio installation folder, such as
 
-insert image of windows file location
+![image of windows file location](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/sketchup-scripts-location.png)
 
 To make a scripts 'do something' in Sketchup, access it from the Sketchup menu
 
-insert image of menu
+![image of menu](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/sketchup-scripts-menu.png)
 
 You can write your own measures using a text editor and debug them using the Ruby console in Sketchup. This is a simple, minimal distraction approach. 
 
- ![Sketchup Ruby Console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/ruby-console.png)
+![Sketchup Ruby Console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/ruby-console.png)
 
 ## How to write your own simple user script
 The following sections describes the basic steps to create a new user script, by way of starting from an existing similar script. 
