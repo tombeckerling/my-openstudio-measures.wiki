@@ -31,9 +31,11 @@ The following sections describes the basic steps to create a new user script, by
 Copy the existing user script Add_New_Thermal_Zone_For_Spaces_With_No_Thermal_Zone.rb and save it with the filename Add_Zone_Multipliers.rb
 ### Step two
 Because you have copied an existing script, you need to change the Class name 
-from `class AssignUniqueZonesToUntaggedSpaces < OpenStudio::Ruleset::ModelUserScript` to `class AddZoneMultipliers< OpenStudio::Ruleset::ModelUserScript` (line 30) 
+**from **`class AssignUniqueZonesToUntaggedSpaces < OpenStudio::Ruleset::ModelUserScript` 
+**to **`class AddZoneMultipliers< OpenStudio::Ruleset::ModelUserScript` (line 30) 
 and again on line 70, change 
-from `AssignUniqueZonesToUntaggedSpaces.new.registerWithApplication` to `AddZoneMultipliers.new.registerWithApplication`
+**from **`AssignUniqueZonesToUntaggedSpaces.new.registerWithApplication` 
+**to **`AddZoneMultipliers.new.registerWithApplication`
 
 Open Add_Zone_Multipliers.rb in a text editor (Notepad will do fine, Notepad++ will be better).
 this will change the Class name and also the instantiation of this class that happens on the last line of the script. 
