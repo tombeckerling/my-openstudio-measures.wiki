@@ -78,12 +78,12 @@ Your user script functions `arguments` and `run` should now look like so
 You can test that the user arguments are working in the Sketchup environment. 
 Restart Sketchup after creating a new user script. Therafter, you can reload changes via the Extensions menu.
 
-insert image of Load User Scripts
+![image of Load User Scripts](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/sketchup-scripts-menu-load-scripts.png)
 
 Restart sketchup and run the user script Add Zone Multipliers
 you should see a prompt like the example shown below. 
 
-insert image of the user argument panel
+![Image of the user argument panel in Sketchup](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/user-args.PNG)
 
 ### Step 5
 Apply zone multiplier to selected spaces.
@@ -129,7 +129,7 @@ For example, this snippet of code will allow you to explore the methods that the
     model.methods.grep(/'my search text'/i)
     model.methods.grep(/multipliers/i)
 
- insert image of ruby console explore model
+ ![Explore the OpenStudio model in Sketchup ruby console](https://github.com/tombeckerling/my-openstudio-measures/blob/master/HowTo/explore-model.png)
 
 ### Step 6. 
 Enjoy !
